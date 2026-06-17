@@ -1,0 +1,211 @@
+/* =========================================================
+   GLOBAL STYLE
+========================================================= */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #5fa8f5,
+        #c79ad9
+    );
+    min-height: 100vh;
+    color: #1f2937;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.topbar {
+    background: #3454d1;
+    color: white;
+    padding: 20px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.logout-btn {
+    background: #1d39c4;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu-box {
+    width: fit-content;
+    margin: 30px auto;
+    background: rgba(255,255,255,.25);
+
+    backdrop-filter: blur(10px);
+
+    padding: 15px 25px;
+    border-radius: 40px;
+
+    display: flex;
+    gap: 20px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.1);
+}
+
+.menu-box a {
+    text-decoration: none;
+    color: #123;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.menu-box a.active,
+.menu-box a:hover {
+    background: white;
+    color: #3454d1;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card-box {
+    background: rgba(255,255,255,.9);
+    border-radius: 25px;
+    padding: 25px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+/* =========================================================
+   PRODUK
+========================================================= */
+
+.product-card {
+    background: #8eb1ea;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+    color: #111827;
+}
+
+.product-card img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: white;
+}
+
+.product-info h3 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.product-info p {
+    margin: 10px 0;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #3454d1;
+    color: white;
+}
+
+.btn-success {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+.table th {
+    background: #dbeafe;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:768px){
+
+    .product-card{
+        flex-direction: column;
+        text-align:center;
+    }
+
+    .menu-box{
+        flex-wrap:wrap;
+    }
+
+}
