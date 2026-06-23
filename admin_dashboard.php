@@ -73,30 +73,47 @@ include 'navbar_admin.php';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        body {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a2a4a 50%, #0f1a30 100%) !important;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            color: white !important;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
         .stat-card {
-            background: linear-gradient(135deg, rgba(10, 25, 60, 0.95), rgba(15, 35, 80, 0.95));
-            border: 1px solid rgba(70, 120, 255, 0.3);
+            background: linear-gradient(135deg, rgba(10, 25, 60, 0.95), rgba(15, 35, 80, 0.95)) !important;
+            border: 1px solid rgba(70, 120, 255, 0.3) !important;
             border-radius: 20px;
             padding: 25px;
             text-align: center;
-            color: white;
+            color: white !important;
             transition: 0.3s;
         }
 
         .stat-card:hover {
             transform: translateY(-10px);
-            border-color: #ffc107;
+            border-color: #ffc107 !important;
         }
 
         .stat-number {
             font-size: 42px;
             font-weight: bold;
-            color: #ffc107;
+            color: #ffc107 !important;
+        }
+
+        .stat-card .stat-label {
+            color: #b7c3e0 !important;
+            font-size: 14px;
         }
 
         .chart-container {
-            background: linear-gradient(135deg, rgba(10, 25, 60, 0.95), rgba(15, 35, 80, 0.95));
-            border: 1px solid rgba(70, 120, 255, 0.3);
+            background: linear-gradient(135deg, rgba(10, 25, 60, 0.95), rgba(15, 35, 80, 0.95)) !important;
+            border: 1px solid rgba(70, 120, 255, 0.3) !important;
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 25px;
@@ -104,7 +121,7 @@ include 'navbar_admin.php';
         }
 
         .chart-title {
-            color: #ffc107;
+            color: #ffc107 !important;
             margin-bottom: 20px;
             font-size: 16px;
             border-left: 3px solid #ffc107;
@@ -114,6 +131,26 @@ include 'navbar_admin.php';
         canvas {
             max-height: 280px;
             width: 100% !important;
+        }
+
+        .btn-outline-primary {
+            color: #4f7cff !important;
+            border-color: #4f7cff !important;
+        }
+
+        .btn-outline-primary:hover {
+            background: #4f7cff !important;
+            color: white !important;
+        }
+
+        .badge-primary {
+            background: #4f7cff !important;
+            color: white !important;
+        }
+
+        .badge-warning {
+            background: #ffc107 !important;
+            color: #333 !important;
         }
 
         @media (max-width: 768px) {
@@ -137,35 +174,39 @@ include 'navbar_admin.php';
 
     <div class="container mt-4">
         <!-- Welcome Section -->
-        <div class="stat-card mb-4" style="background: linear-gradient(135deg, #2E6BC5, #4f7cff);">
-            <h2><i class="fas fa-chart-line"></i> Selamat Datang, <?= $_SESSION['admin_nama'] ?? 'Administrator' ?>!</h2>
-            <p class="mb-0">Kelola sistem Garam Desa Wini dengan mudah melalui dashboard ini.</p>
+        <div class="stat-card mb-4" style="background: linear-gradient(135deg, #2E6BC5, #4f7cff) !important; border: none !important;">
+            <h2 style="color: white !important;"><i class="fas fa-chart-line"></i> Selamat Datang, <?= $_SESSION['admin_nama'] ?? 'Administrator' ?>!</h2>
+            <p style="color: rgba(255,255,255,0.8) !important;">Kelola sistem Garam Desa Wini dengan mudah melalui dashboard ini.</p>
         </div>
 
         <!-- Statistik Cards -->
         <div class="row mb-4">
             <div class="col-md-3 mb-4">
-                <div class="stat-card"><i class="fas fa-user-friends fa-3x mb-3"></i>
+                <div class="stat-card">
+                    <i class="fas fa-user-friends fa-3x mb-3"></i>
                     <div class="stat-number"><?= $total_petani ?></div>
-                    <div>👨‍🌾 Total Petani</div>
+                    <div class="stat-label">👨‍🌾 Total Petani</div>
                 </div>
             </div>
             <div class="col-md-3 mb-4">
-                <div class="stat-card"><i class="fas fa-building fa-3x mb-3"></i>
+                <div class="stat-card">
+                    <i class="fas fa-building fa-3x mb-3"></i>
                     <div class="stat-number"><?= $total_mitra ?></div>
-                    <div>🏢 Total Mitra</div>
+                    <div class="stat-label">🏢 Total Mitra</div>
                 </div>
             </div>
             <div class="col-md-3 mb-4">
-                <div class="stat-card"><i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart fa-3x mb-3"></i>
                     <div class="stat-number"><?= $total_pesanan ?></div>
-                    <div>📦 Total Pesanan</div>
+                    <div class="stat-label">📦 Total Pesanan</div>
                 </div>
             </div>
             <div class="col-md-3 mb-4">
-                <div class="stat-card"><i class="fas fa-weight-hanging fa-3x mb-3"></i>
+                <div class="stat-card">
+                    <i class="fas fa-weight-hanging fa-3x mb-3"></i>
                     <div class="stat-number"><?= number_format($total_stok, 0, ',', '.') ?> kg</div>
-                    <div>⚖ Total Stok</div>
+                    <div class="stat-label">⚖️ Total Stok</div>
                 </div>
             </div>
         </div>
@@ -173,15 +214,17 @@ include 'navbar_admin.php';
         <!-- Ringkasan Keuangan -->
         <div class="row mb-4">
             <div class="col-md-6 mb-4">
-                <div class="stat-card"><i class="fas fa-money-bill-wave fa-3x mb-3"></i>
-                    <div class="stat-number">Rp <?= number_format($total_pendapatan, 0, ',', '.') ?></div>
-                    <div>💰 Total Pendapatan</div>
+                <div class="stat-card">
+                    <i class="fas fa-money-bill-wave fa-3x mb-3"></i>
+                    <div class="stat-number" style="color: #ffc107 !important;">Rp <?= number_format($total_pendapatan, 0, ',', '.') ?></div>
+                    <div class="stat-label">💰 Total Pendapatan</div>
                 </div>
             </div>
             <div class="col-md-6 mb-4">
-                <div class="stat-card"><i class="fas fa-chart-line fa-3x mb-3"></i>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line fa-3x mb-3"></i>
                     <div class="stat-number"><?= $total_pesanan ?></div>
-                    <div>📊 Total Transaksi</div>
+                    <div class="stat-label">📊 Total Transaksi</div>
                 </div>
             </div>
         </div>
@@ -193,8 +236,8 @@ include 'navbar_admin.php';
                     <h5 class="chart-title"><i class="fas fa-chart-pie"></i> Perbandingan Petani & Mitra</h5>
                     <canvas id="pieChart"></canvas>
                     <div class="text-center mt-2">
-                        <span class="badge bg-primary">👨‍🌾 Petani: <?= $total_petani ?> (<?= $total_petani + $total_mitra > 0 ? round(($total_petani / ($total_petani + $total_mitra)) * 100) : 0 ?>%)</span>
-                        <span class="badge bg-warning ms-2">🏢 Mitra: <?= $total_mitra ?> (<?= $total_petani + $total_mitra > 0 ? round(($total_mitra / ($total_petani + $total_mitra)) * 100) : 0 ?>%)</span>
+                        <span class="badge badge-primary">👨‍🌾 Petani: <?= $total_petani ?> (<?= $total_petani + $total_mitra > 0 ? round(($total_petani / ($total_petani + $total_mitra)) * 100) : 0 ?>%)</span>
+                        <span class="badge badge-warning ms-2">🏢 Mitra: <?= $total_mitra ?> (<?= $total_petani + $total_mitra > 0 ? round(($total_mitra / ($total_petani + $total_mitra)) * 100) : 0 ?>%)</span>
                     </div>
                 </div>
             </div>
@@ -233,17 +276,6 @@ include 'navbar_admin.php';
                     <h5 class="chart-title"><i class="fas fa-chart-line"></i> Grafik Pesanan per Hari (7 Hari Terakhir)</h5>
                     <canvas id="pesananChart"></canvas>
                 </div>
-            </div>
-        </div>
-
-        <!-- Menu Administrasi -->
-        <div class="stat-card mt-2">
-            <h4 class="mb-3"><i class="fas fa-cog"></i> Menu Administrasi</h4>
-            <div class="row">
-                <div class="col-md-3 mb-3"><a href="admin_petani.php" class="btn btn-outline-primary w-100"><i class="fas fa-user-friends"></i> Kelola Petani</a></div>
-                <div class="col-md-3 mb-3"><a href="admin_mitra.php" class="btn btn-outline-primary w-100"><i class="fas fa-building"></i> Kelola Mitra</a></div>
-                <div class="col-md-3 mb-3"><a href="admin_produk.php" class="btn btn-outline-primary w-100"><i class="fas fa-box"></i> Kelola Produk</a></div>
-                <div class="col-md-3 mb-3"><a href="admin_pesanan.php" class="btn btn-outline-primary w-100"><i class="fas fa-shopping-cart"></i> Monitoring Pesanan</a></div>
             </div>
         </div>
     </div>

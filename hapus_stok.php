@@ -15,41 +15,9 @@ if ($id_stok > 0) {
     $cek = mysqli_query($conn, "SELECT id_stok FROM stok WHERE id_stok = $id_stok AND id_petani = $id_petani");
 
     if (mysqli_num_rows($cek) > 0) {
-        // Cek apakah stok sudah dipakai di pesanan
-        $cekPesanan = mysqli_query($conn, "SELECT id_pesanan FROM pesanan WHERE id_stok = $id_stok");
-
-        if (mysqli_num_rows($cekPesanan) > 0) {
-?>
-            <!DOCTYPE html>
-            <html>
-
-            <head>
-                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-            </head>
-
-            <body>
-                <script>
-                    Swal.fire({
-                        icon: 'error',
-                        title: '❌ Gagal!',
-                        text: 'Stok sedang digunakan pada pesanan, tidak bisa dihapus!',
-                        confirmButtonColor: '#dc3545',
-                        background: 'linear-gradient(135deg, rgba(10,25,60,0.95), rgba(15,35,80,0.95))',
-                        color: 'white'
-                    }).then(() => {
-                        window.location.href = 'kelola_stok.php';
-                    });
-                </script>
-            </body>
-
-            </html>
-        <?php
-            exit;
-        }
-
-        // Hapus stok
+        // LANGSUNG HAPUS TANPA PENGECEKAN PESANAN
         mysqli_query($conn, "DELETE FROM stok WHERE id_stok = $id_stok AND id_petani = $id_petani");
-        ?>
+?>
         <!DOCTYPE html>
         <html>
 
